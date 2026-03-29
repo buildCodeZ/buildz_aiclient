@@ -1,12 +1,13 @@
 
-def weather(city, unit="celsius"):
-    # 模拟 API 返回
-    return f"{city} 的天气晴朗，温度是 25°{unit[0].upper()}."
-
-def search(user_id):
-        if user_id == "1001":
-            return "用户找到: 张三 (VIP 会员)"
-        else:
-            return "未找到该用户"
-
-pass
+import hashlib
+def hashval(text, alg="md5",coding="utf-8"):
+    text = text.encode(coding)
+    return getattr(hashlib, alg)(text).hexdigest().encode("ascii")
+def base64_encode(text, coding="utf-8"):
+    import base64
+    text = text.encode(coding)
+    return base64.b64encode(text).decode("ascii")
+def base64_decode(text, coding="utf-8"):
+    import base64
+    text = text.encode("ascii")
+    return base64.b64decode(text).decode(coding)

@@ -1,36 +1,68 @@
+//测试用，没实际作用
 {
-  @fc=skills.demo.test.weather
+  @fc=skills.demo.test.hashval
   @folder="../.."
-  name=weather
-  "description": "获取指定城市的当前天气情况",
+  name=calhash
+  description: "计算字符串的hash值",
   parameters: {
     type: object
     "properties": {
-      "city": {
-         "type": "string",
-        "description": "城市名称，例如 '北京', 'Shanghai'"
+      "text": {
+        type: "string",
+        description: "要生成hash值的字符串"
       },
-      "unit": {
-        "type": "string",
-        "enum": ["celsius", "fahrenheit"],
-        "description": "温度单位"
+      "alg":{
+        type: "string",
+        "enum": ["md5", "sha256"],
+        description: "hash算法，默认md5"
+      }
+      "coding": {
+        type: "string",
+        "enum": ["utf-8", "gbk", "ascii"],
+        description: "字符串编码格式，默认utf-8"
       }
     },
-    "required": ["city"]
+    required: ["text"]
   }
 }
 {
-  @fc=skills.demo.test.search
-  "name": "search_database",
-  "description": "在内部数据库中搜索用户信息",
+  @fc=skills.demo.test.base64_encode
+  name: "base64_encode",
+  description: "计算字符串的base64编码值",
   "parameters": {
-    "type": "object",
+    type: "object",
     "properties": {
-      "user_id": {
-        "type": "string",
-        "description": "用户的唯一标识 ID"
+      "text": {
+        type: "string",
+        description: "要生成base64编码的字符串"
+      },
+      "coding": {
+        type: "string",
+        "enum": ["utf-8", "gbk", "ascii"],
+        description: "字符串编码格式，默认utf-8"
       }
     },
-    "required": ["user_id"]
+    required: ["text"]
+  }
+}
+
+{
+  @fc=skills.demo.test.base64_decode
+  name: "base64_decode",
+  description: "计算base64编码字符串的解码结果",
+  "parameters": {
+    type: "object",
+    "properties": {
+      "text": {
+        type: "string",
+        description: "base64编码字符串"
+      },
+      "coding": {
+        type: "string",
+        "enum": ["utf-8", "gbk", "ascii"],
+        description: "解码后字符串编码格式，默认utf-8"
+      }
+    },
+    required: ["text"]
   }
 }
